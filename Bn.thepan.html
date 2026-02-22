@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بن ذيبان للتصاميم وبرمجة الأنظمة - حلول رقمية خيالية</title>
+    
+    <!-- استيراد خطوط وأيقونات -->
+    <link href='https://fonts.googleapis.com/css?family=Oswald:400,300,700&amp;subset=latin,latin-ext' rel='stylesheet' type='text/css'/>
+    <link href='https://fonts.googleapis.com/css?family=Arimo:400,400italic,700,700italic&amp;subset=latin,latin-ext' rel='stylesheet' type='text/css'/>
+    <link href='https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css' rel='stylesheet'/>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #02BB9F;
+            --secondary-color: #01bb9f;
+            --accent-color: #12D0B3;
+            --dark-color: #1B1B1B;
+            --light-color: #F5F5F5;
+            --gradient-bg: linear-gradient(135deg, #02BB9F 0%, #00927b 100%);
+            --gradient-dark: linear-gradient(135deg, #1B1B1B 0%, #333333 100%);
+            --green-color: #02BB9F;
+        }
+        
+        * {
+            font-family: 'Arimo', Arial, Helvetica, sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            color: #555555;
+            line-height: 1.4;
+            margin: 0;
+            padding: 0;
+            -webkit-box-shadow: inset 0 146px 0 0 #1B1B1B, inset 0 186px 0 0 #02BB9F;
+            -moz-box-shadow: inset 0 146px 0 0 #1B1B1B, inset 0 186px 0 0 #02BB9F;
+            box-shadow: inset 0 146px 0 0 #1B1B1B, inset 0 186px 0 0 #02BB9F;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+            color: #333333;
+        }
+        
+        a {
+            color: #02BB9F;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: #12D0B3;
+        }
+        
+        /* إزالة أي عناصر غير مرغوبة */
+        .user-profile-window,
+        .profile-window-container,
+        .header-profile-panel,
+        .profile-panel,
+        .user-panel,
+        .top-profile-bar {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        
+        /* الشريط العلوي */
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #FFFFFF !important;
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, #1B1B1B 0%, #02BB9F 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-nav .nav-link {
+            color: #FFFFFF !important;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            padding: 10px 20px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #02BB9F !important;
+            background: #FFFFFF;
+            border-radius: 5px;
+        }
+        
+        /* قسم البطل (Hero) */
+        .hero-section {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            margin-top: -1px;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2302BB9F' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #02BB9F, #12D0B3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: var(--gradient-bg);
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(2, 187, 159, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(2, 187, 159, 0.4);
+            background: linear-gradient(135deg, #12D0B3 0%, #02BB9F 100%);
+        }
+        
+        /* عنوان الأقسام */
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #333333;
+            display: inline-block;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gradient-bg);
+            border-radius: 2px;
+        }
+        
+        /* قسم لماذا تختارنا - بدون تغيير لون الخلفية */
+        .choose-us-section {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+        }
+        
+        .features-slider {
+            position: relative;
+            margin: 0 auto;
+            max-width: 900px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 400px;
+        }
+        
+        .features-slider:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(2, 187, 159, 0.2);
+        }
+        
+        /* تمت إزالة تأثير تغيير اللون بالكامل */
+        
+        .slide {
+            padding: 50px;
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+            min-height: 400px;
+            align-items: center;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-content {
+            text-align: center;
+            width: 100%;
+        }
+        
+        .slide-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            transition: transform 0.5s ease;
+        }
+        
+        .slide-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .slide-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .prev-btn {
+            right: 20px;
+        }
+        
+        .next-btn {
+            left: 20px;
+        }
+        
+        .dots-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(2, 187, 159, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        /* معرض الأعمال */
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            height: 260px;
+            position: relative;
+            margin-bottom: 30px;
+            background: #FFFFFF;
+            border: 1px solid #EEEEEE;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            color: white;
+            padding: 25px 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        /* بطاقات المميزات - مع تأثير النقر المتدرج */
+        .feature-card {
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 30px 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s ease;
+            height: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #F0F0F0;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-bg);
+        }
+        
+        .feature-card.feature-active {
+            background: linear-gradient(180deg, #02BB9F 0%, #00927b 100%);
+            color: white !important;
+        }
+        
+        .feature-card.feature-active .feature-icon {
+            background: white;
+            color: #02BB9F !important;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .feature-card.feature-active h4,
+        .feature-card.feature-active p {
+            color: white !important;
+        }
+        
+        .feature-card.feature-active .feature-icon i {
+            color: #02BB9F !important;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(2, 187, 159, 0.3);
+            transition: all 0.5s ease;
+        }
+        
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333333;
+            transition: color 0.5s ease;
+        }
+        
+        .feature-card p {
+            color: #666666;
+            line-height: 1.6;
+            margin-bottom: 0;
+            transition: color 0.5s ease;
+        }
+        
+        /* قسم التقنيات */
+        .tech-section {
+            background: linear-gradient(135deg, #1B1B1B 0%, #222222 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .tech-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(2, 187, 159, 0.3);
+        }
+        
+        .tech-card:hover {
+            background: rgba(2, 187, 159, 0.15);
+            transform: translateY(-10px);
+            border-color: #02BB9F;
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #02BB9F;
+        }
+        
+        .tech-card h4 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .tech-card p {
+            color: #cccccc;
+            font-size: 1rem;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: #02BB9F;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        /* عداد الأرقام */
+        .counter-section {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .counter-box {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .counter-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(2,187,159,0.1);
+        }
+        
+        .counter-icon {
+            font-size: 2.5rem;
+            color: #02BB9F;
+            margin-bottom: 15px;
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .counter-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* قسم الطلبات */
+        .order-section {
+            background: linear-gradient(135deg, #1B1B1B 0%, #333333 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 50px;
+            margin: 80px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .order-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-bg);
+        }
+        
+        .order-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #FFFFFF;
+        }
+        
+        .form-control, .form-select {
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid #E0E0E0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #FFFFFF;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #02BB9F;
+            box-shadow: 0 0 0 0.25rem rgba(2, 187, 159, 0.25);
+        }
+        
+        .submit-btn {
+            background: #25D366;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+            background: #1DA851;
+        }
+        
+        /* العناصر العائمة الخيالية */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-bg);
+            border-radius: 50%;
+            opacity: 0.15;
+            z-index: 0;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+            }
+            33% {
+                transform: translateY(-20px) rotate(120deg) translateX(20px);
+            }
+            66% {
+                transform: translateY(10px) rotate(240deg) translateX(-20px);
+            }
+        }
+        
+        /* عناصر خيالية إضافية */
+        .magical-sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #02BB9F;
+            border-radius: 50%;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: sparkle 3s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+        }
+        
+        /* التذييل */
+        .main-footer {
+            background: #1B1B1B;
+            color: #FFFFFF;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        .main-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-bg);
+        }
+        
+        .footer-title {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #02BB9F;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #CCCCCC;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a:hover {
+            color: #02BB9F;
+            padding-right: 8px;
+        }
+        
+        .footer-links a i {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .social-icons a:hover {
+            background: #02BB9F;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #AAAAAA;
+            font-size: 0.95rem;
+        }
+        
+        .copyright a {
+            color: #02BB9F;
+            text-decoration: none;
+        }
+        
+        /* مودال عرض الصورة */
+        .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 2px solid #FFFFFF;
+        }
+        
+        .close-modal:hover {
+            background: #02BB9F;
+            transform: rotate(90deg);
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .order-section {
+                padding: 40px 30px;
+            }
+            
+            .slide {
+                padding: 30px;
+                min-height: 350px;
+            }
+            
+            .slide-title {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-item {
+                height: 220px;
+            }
+            
+            .feature-card {
+                margin-bottom: 25px;
+            }
+            
+            .order-section {
+                padding: 30px 20px;
+                margin: 60px 0;
+            }
+            
+            .navbar-nav .nav-link {
+                padding: 8px 15px !important;
+                font-size: 15px;
+            }
+            
+            .slide {
+                padding: 25px;
+                min-height: 300px;
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .slide-description {
+                font-size: 1rem;
+            }
+            
+            .slide-icon {
+                font-size: 3rem;
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+            
+            .slide {
+                padding: 20px;
+                min-height: 280px;
+            }
+            
+            .slide-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-laptop-code me-2"></i>بن ذيبان للتصاميم وبرمجة الأنظمة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#why-choose-us">لماذا نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tech">التقنيات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">أعمالنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#order">اطلب نظامك</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل (Hero) -->
+    <section class="hero-section" id="home">
+        <!-- عناصر عائمة خيالية -->
+        <div class="floating-element" style="top: 15%; right: 8%; width: 60px; height: 60px; animation-delay: 0s;"></div>
+        <div class="floating-element" style="top: 65%; left: 10%; width: 40px; height: 40px; animation-delay: 7s;"></div>
+        <div class="floating-element" style="bottom: 25%; right: 18%; width: 55px; height: 55px; animation-delay: 14s;"></div>
+        <div class="floating-element" style="top: 30%; left: 20%; width: 35px; height: 35px; animation-delay: 3s; background: #12D0B3;"></div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+                    <h1 class="hero-title animate__animated animate__fadeInDown">بن ذيبان للتصاميم وبرمجة الأنظمة</h1>
+                    <p class="hero-subtitle animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                        نصنع لك أنظمة خيالية بأحدث لغات البرمجة: Java, JavaFX, MySQL, HTML, CSS, JavaScript والمزيد.  
+                        حلولنا مرنة، سهلة الاستخدام، ومواكبة لأحدث التقنيات.
+                    </p>
+                    <button class="cta-button animate__animated animate__pulse animate__infinite" id="exploreBtn" style="animation-duration: 2s;">
+                        اكتشف عالمنا <i class="fas fa-arrow-left ms-2"></i>
+                    </button>
+                </div>
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="text-center position-relative">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="img-fluid rounded-3 shadow-lg" 
+                             alt="برمجة وتصميم أنظمة"
+                             style="max-height: 380px; border: 8px solid rgba(2,187,159,0.3);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختارنا (بدون تغيير لون الخلفية) -->
+    <section class="choose-us-section" id="why-choose-us">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>لماذا بن ذيبان؟</h2>
+                <p class="text-muted mt-3">نحوّل أفكارك إلى واقع رقمي بإبداع لا حدود له</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10" data-aos="zoom-in">
+                    <!-- الديف القابل للتقلب - ألوان ثابتة -->
+                    <div class="features-slider" id="featuresSlider">
+                        <div class="nav-btn prev-btn" id="prevBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="nav-btn next-btn" id="nextBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="slide active" id="slide1">
+                            <div class="slide-content">
+                                <div class="slide-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <h3 class="slide-title">خبرة وتفرد</h3>
+                                <p class="slide-description">
+                                    أكثر من 10 سنوات في تطوير الأنظمة وتصميم الويب، نضع خبراتنا بين يديك لتحصل على منتج رقمي استثنائي.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" id="slide2">
+                            <div class="slide-content">
+                                <div class="slide-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h3 class="slide-title">أحدث التقنيات</h3>
+                                <p class="slide-description">
+                                    نستخدم Java, JavaFX, FXML, XML, CSS, MySQL للأنظمة المتكاملة، و HTML, CSS, JavaScript, jQuery, Bootstrap لمواقع الويب التفاعلية.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" id="slide3">
+                            <div class="slide-content">
+                                <div class="slide-icon">
+                                    <i class="fas fa-smile"></i>
+                                </div>
+                                <h3 class="slide-title">سهولة الاستخدام</h3>
+                                <p class="slide-description">
+                                    نصمم أنظمة بواجهات بديهية وسلسة، تجربة مستخدم ممتعة حتى لأكثر المستخدمين بساطة.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" id="slide4">
+                            <div class="slide-content">
+                                <div class="slide-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3 class="slide-title">دعم فني 24/7</h3>
+                                <p class="slide-description">
+                                    فريقنا جاهز لمساعدتك في أي وقت، ضمان استمرارية عمل أنظمتك دون توقف.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="dots-container">
+                            <div class="dot active" data-slide="0"></div>
+                            <div class="dot" data-slide="1"></div>
+                            <div class="dot" data-slide="2"></div>
+                            <div class="dot" data-slide="3"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center mt-4 text-muted">✨ نقودك نحو المستقبل الرقمي بخطى ثابتة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التقنيات المتطورة (جديد) -->
+    <section class="tech-section" id="tech">
+        <div class="container">
+            <div class="section-title text-white" data-aos="fade-up">
+                <h2 style="color: white;">التقنيات التي نبدع بها</h2>
+                <p class="text-white-50">نحن نتقن أحدث لغات وأدوات البرمجة لبناء أنظمة خيالية</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- أنظمة جافا -->
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="0">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <h4>Java & JavaFX</h4>
+                        <p>تطبيقات سطح مكتب متكاملة، واجهات غنية باستخدام FXML و CSS.</p>
+                        <span class="tech-badge">Enterprise</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="100">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>MySQL</h4>
+                        <p>قواعد بيانات علائقية قوية وآمنة، إدارة بيانات عالية الكفاءة.</p>
+                        <span class="tech-badge">SQL</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="200">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h4>HTML5 & CSS3</h4>
+                        <p>تصاميم ويب متجاوبة، أنيقة، ومتوافقة مع جميع المتصفحات.</p>
+                        <span class="tech-badge">Responsive</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="300">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <h4>JavaScript & jQuery</h4>
+                        <p>تفاعل ديناميكي، تأثيرات جذابة، وتجربة مستخدم ثرية.</p>
+                        <span class="tech-badge">Dynamic</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="400">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-bootstrap"></i>
+                        </div>
+                        <h4>Bootstrap 5</h4>
+                        <p>أسرع طريقة لبناء مواقع عصرية ومتوافقة مع الجوال.</p>
+                        <span class="tech-badge">Framework</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="500">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>XML & FXML</h4>
+                        <p>هيكلة البيانات وفصل التصميم عن المنطق في تطبيقات JavaFX.</p>
+                        <span class="tech-badge">Structured</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="600">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4>UI/UX Design</h4>
+                        <p>تصاميم جذابة، ألوان متناغمة، وتجربة مستخدم سلسة.</p>
+                        <span class="tech-badge">Creative</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="flip-right" data-aos-delay="700">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>أمان عالي</h4>
+                        <p>تشفير البيانات، حماية من الاختراقات، وممارسات آمنة.</p>
+                        <span class="tech-badge">Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- عداد المشاريع والإنجازات -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="counter-box">
+                        <div class="counter-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="counter-number" id="projectsCount">0</div>
+                        <div class="counter-text">مشروع مكتمل</div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="counter-box">
+                        <div class="counter-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="counter-number" id="clientsCount">0</div>
+                        <div class="counter-text">عميل سعيد</div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="counter-box">
+                        <div class="counter-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="counter-number" id="awardsCount">0</div>
+                        <div class="counter-text">جائزة وتكريم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات الإضافية مع تأثير النقر -->
+    <section class="py-5 bg-light" id="features">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>مميزات أنظمتنا</h2>
+                <p class="text-muted mt-3">سهولة، مرونة، وقوة – كل ذلك في حزمة واحدة</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-card" id="feature1">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>مرونة عالية</h4>
+                        <p>نقدم حلولاً تصميمية وبرمجية مرنة تتكيف مع احتياجاتك، ويمكن تطويرها بسهولة مستقبلاً.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card" id="feature2">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>خصوصية وأمان</h4>
+                        <p>نضمن لك حماية بياناتك ومشاريعك بمعايير أمان عالمية، وسرية تامة للمعلومات.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card" id="feature3">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>شراكة طويلة الأمد</h4>
+                        <p>نؤمن بعلاقات تتجاوز المشروع الواحد، نقدم دعماً مستمراً وتطويراً دورياً لأنظمتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الأعمال (تم تحديث الصور والمحتوى) -->
+    <section class="py-5" id="gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>معرض مشاريعنا</h2>
+                <p class="text-muted mt-3">لمسات إبداعية من عالم البرمجة والتصميم</p>
+            </div>
+            
+            <div class="row">
+                <!-- مشروع 1 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="gallery-img" 
+                             alt="نظام إدارة متكامل">
+                        <div class="gallery-overlay">
+                            <h3>نظام إدارة متكامل</h3>
+                            <p>تطبيق JavaFX مع MySQL لإدارة الشركات والمؤسسات</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 2 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="gallery-img" 
+                             alt="موقع ويب تفاعلي">
+                        <div class="gallery-overlay">
+                            <h3>موقع ويب تفاعلي</h3>
+                            <p>تصميم متجاوب باستخدام Bootstrap و JavaScript</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 3 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1526925539332-aa3b66e35444?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="gallery-img" 
+                             alt="تطبيق سطح مكتب">
+                        <div class="gallery-overlay">
+                            <h3>تطبيق سطح مكتب</h3>
+                            <p>واجهة FXML أنيقة مع منطق Java قوي</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 4 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="gallery-img" 
+                             alt="لوحة تحكم">
+                        <div class="gallery-overlay">
+                            <h3>لوحة تحكم متقدمة</h3>
+                            <p>إحصائيات وتقارير ديناميكية باستخدام jQuery</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 5 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" 
+                             class="gallery-img" 
+                             alt="نظام نقاط بيع">
+                        <div class="gallery-overlay">
+                            <h3>نظام نقاط بيع</h3>
+                            <p>تكامل مع قواعد البيانات وأجهزة الباركود</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 6 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <div class="d-flex flex-column align-items-center justify-content-center h-100 bg-light p-4 text-center">
+                            <i class="fas fa-plus-circle fa-4x text-primary mb-3" style="color: #02BB9F;"></i>
+                            <h4 style="color: #333333;">مشروعك القادم</h4>
+                            <p class="text-muted">أطلق العنان لإبداعك معنا</p>
+                            <button class="btn btn-outline-primary mt-2" onclick="document.getElementById('order').scrollIntoView({behavior: 'smooth'})">
+                                ابدأ الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم طلب النظام أو الموقع -->
+    <section class="order-section" id="order" data-aos="zoom-in">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="order-title">اطلب نظامك أو موقعك الآن!</h2>
+                    <p class="mb-4 opacity-75">أخبرنا بفكرتك، وسنحولها إلى منتج رقمي متكامل بأحدث التقنيات.</p>
+                    
+                    <form id="orderForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" id="name" placeholder="الاسم الكامل *" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="tel" class="form-control" id="phone" placeholder="رقم الهاتف *" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="البريد الإلكتروني (اختياري)">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <select class="form-select" id="designType" required>
+                                <option value="" selected disabled>اختر نوع الخدمة *</option>
+                                <option value="system">نظام متكامل (Java + MySQL)</option>
+                                <option value="desktop">تطبيق سطح مكتب (JavaFX)</option>
+                                <option value="website">موقع ويب (HTML, CSS, JS)</option>
+                                <option value="ecommerce">متجر إلكتروني</option>
+                                <option value="mobile">تطبيق جوال (استشارات)</option>
+                                <option value="other">خدمة أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <textarea class="form-control" id="details" rows="4" placeholder="تفاصيل الطلب: وصف الفكرة، المتطلبات، الألوان المفضلة... *" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fab fa-whatsapp me-2"></i>إرسال الطلب عبر الواتساب
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="col-lg-4 text-center mt-4 mt-lg-0" data-aos="fade-right">
+                    <div class="bg-white rounded-3 p-4 shadow-lg">
+                        <i class="fab fa-whatsapp fa-4x text-success mb-3"></i>
+                        <h4 class="text-dark mb-3">دعم فوري 24/7</h4>
+                        <p class="text-muted mb-3">نحن على بعد نقرة واحدة</p>
+                        
+                        <div class="whatsapp-info mb-4">
+                            <p class="mb-1"><strong>رقم الواتساب:</strong></p>
+                            <h5 class="text-primary">00967775058909</h5>
+                        </div>
+                        
+                        <div class="contact-info">
+                            <p class="mb-2"><strong>صفحة الفيسبوك:</strong></p>
+                            <a href="https://www.facebook.com/share/18KDXLmHS6/" target="_blank" class="d-inline-block mb-3" style="color: #1877F2;">
+                                <i class="fab fa-facebook me-2"></i>بن ذيبان للتصاميم
+                            </a>
+                        </div>
+                        
+                        <p class="text-muted small mb-0">اضغط على زر الإرسال لفتح محادثة واتساب مباشرة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="main-footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">بن ذيبان للتصاميم وبرمجة الأنظمة</h4>
+                    <p class="opacity-75">نحن فريق يجمع بين الإبداع الهندسي والخبرة البرمجية. نصنع أنظمة خيالية تجعل أعمالك تنطلق بلا حدود. ثقتك هي دافعنا لتقديم الأفضل دائماً.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/18KDXLmHS6/" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/00967775058909" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#why-choose-us"><i class="fas fa-question-circle"></i> لماذا نحن</a></li>
+                        <li><a href="#tech"><i class="fas fa-microchip"></i> التقنيات</a></li>
+                        <li><a href="#gallery"><i class="fas fa-images"></i> أعمالنا</a></li>
+                        <li><a href="#order"><i class="fas fa-pencil-ruler"></i> اطلب نظامك</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">معلومات الاتصال</h4>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://wa.me/00967775058909" target="_blank">
+                                <i class="fab fa-whatsapp text-success"></i>
+                                <strong>واتساب:</strong> 00967775058909
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-phone-alt text-primary"></i>
+                                <strong>هاتف:</strong> 00967775058909
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/share/18KDXLmHS6/" target="_blank">
+                                <i class="fab fa-facebook text-info"></i>
+                                <strong>فيسبوك:</strong> بن ذيبان
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-envelope text-danger"></i>
+                                <strong>للطلبات:</strong> عبر الواتساب
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-clock text-warning"></i>
+                                <strong>الدعم:</strong> 24/7
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p class="mb-0">جميع الحقوق محفوظة &copy; <span id="currentYear"></span> <a href="#">بن ذيبان للتصاميم وبرمجة الأنظمة</a>. نصنع الخيال رقمياً.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال عرض الصورة -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="close-modal" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i>
+                </div>
+                <img id="modalImage" class="modal-img" src="" alt="صورة مكبرة">
+                <div class="modal-body p-4">
+                    <h3 id="modalTitle" class="text-primary mb-3"></h3>
+                    <p id="modalDescription" class="text-muted"></p>
+                    <div class="mt-4">
+                        <button class="btn btn-outline-primary me-2" onclick="shareOnFacebook()">
+                            <i class="fab fa-facebook me-1"></i> مشاركة على فيسبوك
+                        </button>
+                        <button class="btn btn-outline-success" onclick="shareOnWhatsApp()">
+                            <i class="fab fa-whatsapp me-1"></i> مشاركة على واتساب
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // تهيئة AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // ***** شريط التمرير "لماذا تختارنا" (ألوان ثابتة، حركة تلقائية) *****
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+        
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+        
+        function pauseAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+        
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % totalSlides);
+        }
+        
+        function prevSlide() {
+            goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+        }
+        
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            const icon = slides[currentSlide].querySelector('.slide-icon');
+            icon.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                icon.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // ***** تأثير النقر على بطاقات المميزات (تغيير تدريجي للون) *****
+        function toggleFeatureCard(card) {
+            $(card).toggleClass('feature-active');
+        }
+        
+        $(document).ready(function() {
+            // بدء التقلب التلقائي
+            startAutoSlide();
+            
+            // أزرار التنقل
+            $('#nextBtn').click(function() {
+                pauseAutoSlide();
+                nextSlide();
+                setTimeout(startAutoSlide, 10000);
+            });
+            
+            $('#prevBtn').click(function() {
+                pauseAutoSlide();
+                prevSlide();
+                setTimeout(startAutoSlide, 10000);
+            });
+            
+            // النقاط الدالة
+            $('.dot').click(function() {
+                pauseAutoSlide();
+                const slideIndex = parseInt($(this).data('slide'));
+                goToSlide(slideIndex);
+                setTimeout(startAutoSlide, 10000);
+            });
+            
+            // زر الاستكشاف
+            $('#exploreBtn').click(function() {
+                $('html, body').animate({
+                    scrollTop: $('#why-choose-us').offset().top
+                }, 1000);
+                
+                $(this).addClass('animate__tada');
+                setTimeout(() => {
+                    $(this).removeClass('animate__tada');
+                }, 1000);
+            });
+            
+            // فتح الصورة في المودال
+            $('.gallery-item').click(function() {
+                if ($(this).find('.gallery-img').length) {
+                    const imgSrc = $(this).find('.gallery-img').attr('src');
+                    const imgTitle = $(this).find('.gallery-overlay h3').text();
+                    const imgDesc = $(this).find('.gallery-overlay p').text();
+                    
+                    $('#modalImage').attr('src', imgSrc);
+                    $('#modalTitle').text(imgTitle);
+                    $('#modalDescription').text(imgDesc);
+                    
+                    $('#imageModal').modal('show');
+                    
+                    $('.modal-content').addClass('animate__animated animate__zoomIn');
+                    setTimeout(() => {
+                        $('.modal-content').removeClass('animate__animated animate__zoomIn');
+                    }, 1000);
+                }
+            });
+            
+            // ***** تأثير النقر على بطاقات المميزات *****
+            $('.feature-card').click(function() {
+                toggleFeatureCard(this);
+            });
+            
+            // إرسال نموذج الطلب عبر واتساب
+            $('#orderForm').submit(function(e) {
+                e.preventDefault();
+                
+                if (!$('#name').val() || !$('#phone').val()) {
+                    alert('الرجاء إدخال الاسم ورقم الهاتف');
+                    return;
+                }
+                
+                const name = $('#name').val();
+                const phone = $('#phone').val();
+                const email = $('#email').val() || 'غير محدد';
+                const designType = $('#designType').val();
+                const designTypeText = $('#designType option:selected').text();
+                const details = $('#details').val();
+                
+                const message = `*طلب تطوير نظام أو موقع - بن ذيبان*%0A%0A`
+                    + `👤 *الاسم:* ${name}%0A`
+                    + `📱 *رقم الهاتف:* ${phone}%0A`
+                    + `📧 *البريد الإلكتروني:* ${email}%0A`
+                    + `🎨 *نوع الخدمة:* ${designTypeText}%0A`
+                    + `📝 *تفاصيل الطلب:*%0A${details}%0A%0A`
+                    + `_تم الإرسال من موقع بن ذيبان للتصاميم وبرمجة الأنظمة_`;
+                
+                const whatsappNumber = '00967775058909';
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+                
+                window.open(whatsappUrl, '_blank');
+                
+                alert('سيتم فتح الواتساب الآن. الرجاء إرسال الرسالة لمتابعة الطلب.');
+                
+                $('#orderForm')[0].reset();
+                
+                $('.submit-btn').addClass('animate__animated animate__pulse');
+                setTimeout(() => {
+                    $('.submit-btn').removeClass('animate__animated animate__pulse');
+                }, 1000);
+            });
+            
+            // التمرير السلس للروابط
+            $('a[href^="#"]').on('click', function(e) {
+                if ($(this).attr('href').startsWith('#') && $(this).attr('href').length > 1) {
+                    e.preventDefault();
+                    
+                    const target = this.hash;
+                    const $target = $(target);
+                    
+                    if ($target.length) {
+                        $('html, body').animate({
+                            scrollTop: $target.offset().top - 80
+                        }, 1000, 'swing');
+                    }
+                }
+            });
+            
+            // إضافة ظل للشريط العلوي عند التمرير
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('.navbar').addClass('shadow-lg');
+                } else {
+                    $('.navbar').removeClass('shadow-lg');
+                }
+            });
+            
+            // عداد الأرقام المتحرك (تأثير خيالي)
+            let projectsCount = 0;
+            let clientsCount = 0;
+            let awardsCount = 0;
+            
+            function animateNumbers() {
+                $({ count: 0 }).animate({ count: 350 }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function() {
+                        $('#projectsCount').text(Math.floor(this.count));
+                    },
+                    complete: function() { $('#projectsCount').text('350+'); }
+                });
+                
+                $({ count: 0 }).animate({ count: 280 }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function() {
+                        $('#clientsCount').text(Math.floor(this.count));
+                    },
+                    complete: function() { $('#clientsCount').text('280+'); }
+                });
+                
+                $({ count: 0 }).animate({ count: 15 }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function() {
+                        $('#awardsCount').text(Math.floor(this.count));
+                    },
+                    complete: function() { $('#awardsCount').text('15+'); }
+                });
+            }
+            
+            // تفعيل العداد عند رؤية القسم
+            const counterSection = $('.counter-section');
+            $(window).on('scroll', function() {
+                if (counterSection.isInViewport() && !counterSection.data('counted')) {
+                    animateNumbers();
+                    counterSection.data('counted', true);
+                }
+            });
+            
+            // دالة للتحقق من ظهور العنصر في الشاشة
+            $.fn.isInViewport = function() {
+                const elementTop = $(this).offset().top;
+                const elementBottom = elementTop + $(this).outerHeight();
+                const viewportTop = $(window).scrollTop();
+                const viewportBottom = viewportTop + $(window).height();
+                return elementBottom > viewportTop && elementTop < viewportBottom;
+            };
+            
+            // إضافة السنة الحالية في التذييل
+            $('#currentYear').text(new Date().getFullYear());
+            
+            // عناصر خيالية إضافية
+            function createSparkles() {
+                for (let i = 0; i < 30; i++) {
+                    const sparkle = $('<div class="magical-sparkle"></div>');
+                    sparkle.css({
+                        top: Math.random() * $(document).height(),
+                        left: Math.random() * $(document).width(),
+                        animationDelay: Math.random() * 5 + 's',
+                        background: i % 2 === 0 ? '#02BB9F' : '#12D0B3'
+                    });
+                    $('body').append(sparkle);
+                }
+            }
+            createSparkles();
+        });
+        
+        // وظائف المشاركة
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+        
+        function shareOnWhatsApp() {
+            const message = `*${$('#modalTitle').text()}*%0A%0Aشاهد هذا المشروع الرائع من بن ذيبان للتصاميم وبرمجة الأنظمة!%0A${window.location.href}`;
+            window.open(`https://wa.me/?text=${message}`, '_blank');
+        }
+        
+        // إخفاء أي عناصر غير مرغوبة بعد التحميل
+        setTimeout(function() {
+            $('body > div:first-child:not(.navbar):not(.hero-section)').hide();
+            $('body > section:first-child:not(.hero-section)').hide();
+        }, 500);
+    </script>
+</body>
+</html>
